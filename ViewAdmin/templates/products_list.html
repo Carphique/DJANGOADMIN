@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ORM Lab</title>
+    <style>
+        :root {
+            --rose-accent: #e11d48;
+            --rose-light: #fff1f2;
+            --rose-soft: #ffe4e6;
+            --crimson-dark: #881337;
+            --card-white: #ffffff;
+        }
+        body {
+            font-family: 'Inter', system-ui, sans-serif;
+            background-color: #fff5f7;
+            color: #4c0519;
+            margin: 0;
+            padding: 40px 20px;
+        }
+        h1 {
+            text-align: center;
+            font-size: 1.8rem;
+            margin-bottom: 2rem;
+            color: var(--crimson-dark);
+        }
+        .filter-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 12px;
+            max-width: 1000px;
+            margin: 0 auto 3rem auto;
+        }
+        .btn {
+            padding: 10px 16px;
+            font-size: 0.85rem;
+            font-weight: 600;
+            background: var(--card-white);
+            border: 2px solid var(--rose-soft);
+            border-radius: 10px;
+            cursor: pointer;
+            text-align: center;
+            text-decoration: none;
+            color: var(--crimson-dark);
+            transition: all 0.3s ease;
+        }
+        .btn:hover {
+            background: var(--rose-light);
+            border-color: var(--rose-accent);
+        }
+        .btn-active {
+            background: var(--rose-accent) !important;
+            color: white !important;
+            border-color: var(--rose-accent);
+        }
+        .btn-reset {
+            background: #fda4af;
+            color: white;
+            border-color: var(--rose-accent);
+        }
+        .products-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+            gap: 20px;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+        .product-card {
+            background: var(--card-white);
+            padding: 24px;
+            border-radius: 20px;
+            border: 2px solid var(--rose-soft);
+            box-shadow: 0 4px 15px rgba(225, 29, 72, 0.05);
+        }
+        .price {
+            font-size: 1.5rem;
+            font-weight: 800;
+            color: var(--rose-accent);
+            margin: 12px 0;
+        }
+        .uuid {
+            font-family: monospace;
+            font-size: 0.7rem;
+            color: #be123c;
+            word-break: break-all;
+        }
+    </style>
+</head>
+<body>
+
+    <h1>Django ORM</h1>
+
+    <div class="filter-grid">
+        <a href="?filter_type=exact_price" class="btn {% if current_filter == 'exact_price' %}btn-active{% endif %}">=: price=20.99</a>
+        <a href="?filter_type=price_in" class="btn {% if current_filter == 'price_in' %}btn-active{% endif %}">__in: [10.99, 30.99]</a>
+        <a href="?filter_type=price_range" class="btn {% if current_filter == 'price_range' %}btn-active{% endif %}">__range: (10, 35)</a>
+        <a href="?filter_type=name_exact" class="btn {% if current_filter == 'name_exact' %}btn-active{% endif %}">__exact: "Product 2"</a>
+        <a href="?filter_type=name_contains" class="btn {% if current_filter == 'name_contains' %}btn-active{% endif %}">__contains: "Product"</a>
+        <a href="?filter_type=name_startswith" class="btn {% if current_filter == 'name_startswith' %}btn-active{% endif %}">__startswith: "Pr"</a>
+        <a href="?filter_type=name_endswith" class="btn {% if current_filter == 'name_endswith' %}btn-active{% endif %}">__endswith: "t 2"</a>
+        <a href="?filter_type=and_operator" class="btn {% if current_filter == 'and_operator' %}btn-active{% endif %}">Оператор & (AND)</a>
+        <a href="?filter_type=or_operator" class="btn {% if current_filter == 'or_operator' %}btn-active{% endif %}">Оператор | (OR)</a>
+        <a href="?filter_type=exclude_price" class="btn {% if current_filter == 'exclude_price' %}btn-active{% endif %}">exclude(): price=10.99</a>
+        <a href="?filter_type=get_by_id" class="btn {% if current_filter == 'get_by_id' %}btn-active{% endif %}">get() + try/except</a>
+        <a href="?filter_type=delete_product" class="btn">Видалити перший</a>
+        <a href="?filter_type=update_product" class="btn">update(): F() + 10</a>
+        <a href="?" class="btn btn-reset">Скинути все</a>
+    </div>
+
+    <div class="products-container">
+        {% for product in products %}
+            <div class="product-card">
+                <h3>{{ product.name }}</h3>
+                <p>{{ product.description }}</p>
+                <div class="price">${{ product.price }}</div>
+                <div class="uuid">ID: {{ product.id }}</div>
+            </div>
+        {% empty %}
+            <div style="grid-column: 1/-1; text-align: center; padding: 50px;">
+                <p style="color: var(--crimson-dark);">Пусто...</p>
+                <a href="{% url 'seed' %}" class="btn" style="background:var(--rose-accent); color:white; border:none;">Засіяти БД</a>
+            </div>
+        {% endfor %}
+    </div>
+
+</body>
+</html>

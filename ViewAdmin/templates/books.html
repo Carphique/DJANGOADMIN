@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+    <meta charset="UTF-8">
+    <title>Список книг</title>
+</head>
+<body style="font-family: Arial, sans-serif; margin: 40px;">
+    <h1>Бібліотека: Список книг</h1>
+
+    <div style="margin-bottom: 20px;">
+        <strong>Режим перегляду:</strong>
+        <a href="?mode=all" style="margin-right: 10px; {% if mode == 'all' %}font-weight: bold; color: red;{% endif %}">Усі книги</a>
+        <a href="?mode=available" style="{% if mode == 'available' %}font-weight: bold; color: red;{% endif %}">Книги у наявності</a>
+    </div>
+
+    <table border="1" cellpadding="10" cellspacing="0" style="width: 100%; text-align: left;">
+        <tr style="background-color: #f2f2f2;">
+            <th>Назва</th>
+            <th>Автор</th>
+            <th>Рік</th>
+            <th>Стиль</th>
+            <th>Видавництво</th>
+            <th>Статус</th>
+        </tr>
+        {% for book in books %}
+        <tr>
+            <td>{{ book.title }}</td>
+            <td>{{ book.author }}</td>
+            <td>{{ book.year }}</td>
+            <td>{{ book.style }}</td>
+            <td>{{ book.publisher }}</td>
+            <td style="color: {% if book.is_available %}green{% else %}red{% endif %};">
+                {% if book.is_available %}В наявності{% else %}Видана{% endif %}
+            </td>
+        </tr>
+        {% empty %}
+        <tr>
+            <td colspan="6">Книг не знайдено.</td>
+        </tr>
+        {% endfor %}
+    </table>
+
+    <br>
+    <a href="/readers/">Перейти до списку читачів</a>
+</body>
+</html>

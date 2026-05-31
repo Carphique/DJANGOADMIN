@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+    <meta charset="UTF-8">
+    <title>Список читачів</title>
+</head>
+<body style="font-family: Arial, sans-serif; margin: 40px;">
+    <h1>Бібліотека: Список читачів</h1>
+
+    <table border="1" cellpadding="10" cellspacing="0" style="width: 100%; text-align: left;">
+        <tr style="background-color: #e6f7ff;">
+            <th>ПІБ читача</th>
+            <th>Телефон</th>
+            <th>Email</th>
+            <th>Дата запису</th>
+            <th>Взяті книги</th>
+        </tr>
+        {% for reader in readers %}
+        <tr>
+            <td>{{ reader.first_name }} {{ reader.last_name }}</td>
+            <td>{{ reader.phone }}</td>
+            <td>{{ reader.email }}</td>
+            <td>{{ reader.date_registered }}</td>
+            <td>
+                <ul>
+                    {% for book in reader.borrowed_books.all %}
+                        <li>{{ book.title }} ({{ book.author }})</li>
+                    {% empty %}
+                        <li style="color: gray;">Немає взятих книг</li>
+                    {% endfor %}
+                </ul>
+            </td>
+        </tr>
+        {% empty %}
+        <tr>
+            <td colspan="5">Читачів не знайдено.</td>
+        </tr>
+        {% endfor %}
+    </table>
+
+    <br>
+    <a href="/books/">Повернутися до списку книг</a>
+</body>
+</html>
